@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UrbanFleet Vehicle Service Management</title>
+<style>
+  :root{color-scheme:light dark;--bg:#fdf0f3;--card:#fffaf0;--ink:#3d1f2b;--line:#d9ae4a;--brand:#a82a62;--on:#ffe7a8}
+  @media (prefers-color-scheme:dark){:root{--bg:#24121a;--card:#321a25;--ink:#fbe9ee;--line:#8f7130;--brand:#f48fb8;--on:#2b0d1a}}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+  main{max-width:720px;margin:auto;padding:32px 16px}
+  h1{font-size:2rem;line-height:1.2;margin:0 0 12px}
+  .button{display:inline-block;background:var(--brand);color:var(--on);padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:600}
+  ol{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 16px 16px 40px}
+  li{padding:6px 0}
+  li::marker{color:var(--brand);font-weight:700}
+  footer{margin-top:32px;font-size:.9rem}
+  h1,h2{color:var(--brand)}
+  ol{border-width:2px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:2px solid var(--line)}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+  td:last-child,th:last-child{text-align:right}
+</style>
+</head>
+<body>
+<main>
+  <h1>UrbanFleet Vehicle Service Management</h1>
+  <p>Request vehicle servicing, approve estimates and follow the work, without the phone calls.</p>
+  <h2>Service costs</h2>
+  <table>
+    <tr><th>Service</th><th>Starting cost</th></tr>
+    <tr><td>General service</td><td>₹2,500</td></tr>
+    <tr><td>Oil change</td><td>₹1,200</td></tr>
+    <tr><td>Brake repair</td><td>₹1,800</td></tr>
+    <tr><td>Engine repair</td><td>₹6,000</td></tr>
+    <tr><td>Wheel alignment</td><td>₹600</td></tr>
+  </table>
+  <p>Your final cost is shown in your estimate after inspection.</p>
+
+  <h2>How it works</h2>
+  <ol>
+    <li><strong>Send a request.</strong> Give your vehicle details, the problem and your preferred service centre.</li>
+    <li><strong>Get an inspection.</strong> Take your vehicle to the centre, where a service advisor checks it.</li>
+    <li><strong>Read your estimate.</strong> It lists the work needed and what it will cost.</li>
+    <li><strong>Approve it.</strong> Work starts only after you approve the estimate.</li>
+    <li><strong>Service is completed.</strong> A technician is assigned to do the work.</li>
+  </ol>
+  <p>Your vehicle and service history is kept throughout.</p>
+
+  <footer>Built on the Pega Platform for UrbanFleet Operations.</footer>
+</main>
+</body>
+</html>
