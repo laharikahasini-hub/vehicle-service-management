@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UrbanFleet profit summary</title>
+<style>
+  :root{color-scheme:light dark;--bg:#eef1f4;--card:#fff;--ink:#15232f;--line:#cfd8df;--gain:#0b7a5c;--loss:#b3362c}
+  @media (prefers-color-scheme:dark){:root{--bg:#111a21;--card:#1a262f;--ink:#e6edf2;--line:#33444f;--gain:#4fd1a8;--loss:#ff8a7d}}
+  body{margin:0;padding:24px 16px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+  main{max-width:720px;margin:auto}
+  h1{font-size:1.6rem;margin:0 0 4px}
+  .total{font-size:2.4rem;font-weight:700;margin:16px 0}
+  .wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
+  table{width:100%;border-collapse:collapse;min-width:480px}
+  th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  input{width:100px;padding:6px;text-align:right;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:4px}
+  .gain{color:var(--gain)} .loss{color:var(--loss)}
+</style>
+</head>
+<body>
+<main>
+  <h1>UrbanFleet profit summary</h1>
+  <p>Sample monthly figures. Edit the amounts to update profit.</p>
+  <div class="total">Total profit: <span id="total"></span></div>
+  <div class="wrap">
+    <table>
+      <thead><tr><th>Service</th><th>Revenue (₹)</th><th>Cost (₹)</th><th>Profit</th></tr></thead>
+      <tbody id="rows"></tbody>
+      <tfoot><tr><th>Total</th><th id="rev"></th><th id="cost"></th><th id="pro"></th></tr></tfoot>
+    </table>
+  </div>
+</main>
+<script>
+  const data = [
+    ["General service", 120000, 70000],
+    ["Oil change", 45000, 28000],
+    ["Brake repair", 60000, 38000],
+    ["Engine repair", 150000, 105000],
+    ["Wheel alignment", 25000, 12000]
+  ];
+  const money = n => (n < 0 ? "-₹" : "₹") + Math.abs(n).toLocaleString("en-IN");
+  const $ = id => document.getElementById(id);
+
+  $("rows").innerHTML = data.map(([name, r, c]) => `
+    <tr>
+      <td>${name}</td>
+      <td><input type="number" min="0" value="${r}" aria-label="${name} revenue"></td>
+      <td><input type="number" min="0" value="${c}" aria-label="${name} cost"></td>
+      <td></td>
+    </tr>`).join("");
+
+  function update() {
+    let revenue = 0, cost = 0;
+    for (const row of $("rows").rows) {
+      const [r, c] = [...row.querySelectorAll("input")].map(i => Number(i.value) || 0);
+      revenue += r; cost += c;
+      row.cells[3].textContent = money(r - c);
+      row.cells[3].className = r >= c ? "gain" : "loss";
+    }
+    $("rev").textContent = money(revenue);
+    $("cost").textContent = money(cost);
+    for (const id of ["pro", "total"]) {
+      $(id).textContent = money(revenue - cost);
+      $(id).className = revenue >= cost ? "gain" : "loss";
+    }
+  }
+  $("rows").addEventListener("input", update);
+  update();
+</script>
+</body>
+</html>
