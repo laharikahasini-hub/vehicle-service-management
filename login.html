@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in and add vehicle - UrbanFleet</title>
+<style>
+  :root{color-scheme:light dark;--bg:#fff;--card:#fff;--ink:#000;--line:#000;--brand:#000;--on:#fff}
+  @media (prefers-color-scheme:dark){:root{--bg:#000;--card:#000;--ink:#fff;--line:#fff;--brand:#fff;--on:#000}}
+  body{margin:0;padding:32px 16px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+  main{max-width:420px;margin:auto;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:24px}
+  h1{margin:0 0 16px;color:var(--brand);font-size:1.6rem}
+  label{display:block;margin-bottom:12px;font-weight:600}
+  input,select{display:block;box-sizing:border-box;width:100%;margin-top:4px;padding:10px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+  button{width:100%;padding:11px;font:inherit;font-weight:600;background:var(--brand);color:var(--on);border:0;border-radius:6px;cursor:pointer}
+  a{color:var(--brand)}
+  body{min-height:100vh;box-sizing:border-box}
+  main{padding:0;overflow:hidden;box-shadow:8px 8px 0 var(--ink)}
+  .banner{background:var(--ink);color:var(--bg);padding:24px;text-align:center}
+  .banner svg{width:96px;fill:none;stroke:currentColor;stroke-width:3}
+  .banner strong{display:block;font-size:1.5rem}
+  section{padding:24px}
+  .show{display:flex;gap:8px;align-items:center;font-weight:400}
+  .show input{width:auto;margin:0}
+  input:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  body{font-family:Georgia,"Times New Roman",serif}
+  main{border-width:1px;border-radius:2px;box-shadow:none;outline:1px solid var(--line);outline-offset:5px}
+  .banner{background:transparent;color:var(--ink);margin:0 24px;border-bottom:3px double var(--line)}
+  .banner strong{font-weight:400;font-size:2rem}
+  h1,h2{font-weight:400;text-align:center}
+  label{font-weight:400}
+  input,select,button{border-radius:2px}
+  a{display:inline-block}
+  section p{text-align:center}
+  .handle{width:110px;height:30px;margin:24px auto 0;border:6px solid var(--ink);border-bottom:0;border-radius:14px 14px 0 0}
+  #loginForm{position:relative;border:4px solid var(--ink);border-radius:10px;padding:42px 16px 16px}
+  #loginForm::before{content:"";position:absolute;left:0;right:0;top:24px;border-top:4px solid var(--ink)}
+  #loginForm::after{content:"";position:absolute;top:14px;left:20%;right:20%;height:22px;border-left:18px solid var(--ink);border-right:18px solid var(--ink)}
+</style>
+</head>
+<body>
+<main>
+<div class="banner">
+  <strong>UrbanFleet</strong>Vehicle service, made simple
+</div>
+<section id="gpsView">
+  <h1>Turn on GPS</h1>
+  <p>Switch on location on your device, then press the button and choose Allow.</p>
+  <button type="button" id="gpsBtn">Allow location</button>
+  <p id="gpsMsg" role="status"></p>
+</section>
+<section id="signupView" hidden>
+  <h1>Sign up</h1>
+  <form id="signupForm">
+    <label>Name<input name="name" required></label>
+    <label>Email<input name="email" type="email" required></label>
+    <label>Password<input name="password" type="password" minlength="6" required></label>
+    <button>Create account</button>
+  </form>
+</section>
+<section id="loginView" hidden>
+  <h1>Log in to UrbanFleet</h1>
+  <div class="handle" aria-hidden="true"></div>
+  <form id="loginForm">
+    <label>Email<input type="email" required></label>
+    <label>Password<input type="password" minlength="6" id="pw" required></label>
+    <label class="show"><input type="checkbox" onchange="document.getElementById('pw').type = this.checked ? 'text' : 'password'">Show password</label>
+    <button>Log in</button>
+  </form>
+  <p><a href="#" id="forgotLink">Forgot password?</a></p>
+  <p><a href="index.html">Back to home</a></p>
+</section>
+<section id="resetView" hidden>
+  <h1>Reset password</h1>
+  <form id="resetForm">
+    <label>Email<input name="email" type="email" required></label>
+    <label>New password<input name="password" type="password" minlength="6" required></label>
+    <button>Save password</button>
+  </form>
+  <p><a href="#" id="backLink">Back to log in</a></p>
+</section>
+<section id="vehicleView" hidden>
+  <h1>Add your vehicle</h1>
+  <form id="vehicleForm">
+    <label>Registration number<input name="reg" placeholder="TS 09 AB 1234" required></label>
+    <label>Vehicle type<select name="type"><option>Car</option><option>Bike</option><option>Scooter</option><option>Van</option></select></label>
+    <label>Make and model<input name="model" required></label>
+    <label>Year<input name="year" type="number" min="1980" max="2027" required></label>
+    <button>Add vehicle</button>
+  </form>
+  <h2>Your vehicles</h2>
+  <ul id="list"></ul>
+  <p><a href="index.html">Back to home</a></p>
+</section>
+</main>
+<script>
+  const form = document.getElementById("vehicleForm");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const li = document.createElement("li");
+    li.textContent = `${d.get("reg")}: ${d.get("model")} (${d.get("type")}, ${d.get("year")})`;
+    document.getElementById("list").append(li);
+    form.reset();
+  });
+
+  // Demo only: this does not check the email or password.
+  // Demo only: the account is kept in memory until the page reloads.
+  let account;
+  const loginForm = document.getElementById("loginForm");
+  document.getElementById("signupForm").addEventListener("submit", e => {
+    e.preventDefault();
+    account = Object.fromEntries(new FormData(e.target));
+    document.getElementById("signupView").hidden = true;
+    document.getElementById("loginView").hidden = false;
+  });
+  loginForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const [email, password] = [...loginForm.querySelectorAll("input:not([type=checkbox])")].map(i => i.value);
+    if (email !== account.email || password !== account.password) {
+      alert("Email or password does not match your account.");
+      return;
+    }
+    document.getElementById("loginView").hidden = true;
+    document.getElementById("vehicleView").hidden = false;
+  });
+    function swap(from, to) {
+    document.getElementById(from).hidden = true;
+    document.getElementById(to).hidden = false;
+  }
+  document.getElementById("forgotLink").addEventListener("click", e => {
+    e.preventDefault();
+    swap("loginView", "resetView");
+  });
+  document.getElementById("backLink").addEventListener("click", e => {
+    e.preventDefault();
+    swap("resetView", "loginView");
+  });
+  // Demo only: a real app must email a reset link to prove who the user is.
+  document.getElementById("resetForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const d = new FormData(e.target);
+    if (d.get("email") !== account.email) {
+      alert("No account found for this email.");
+      return;
+    }
+    account.password = d.get("password");
+    e.target.reset();
+    alert("Password changed. Log in with your new password.");
+    swap("resetView", "loginView");
+  });
+  function checkLocation() {
+    const msg = document.getElementById("gpsMsg");
+    if (!navigator.geolocation) {
+      msg.textContent = "This browser does not support location.";
+      return;
+    }
+    msg.textContent = "Checking your location...";
+    navigator.geolocation.getCurrentPosition(
+      () => {
+        document.getElementById("gpsView").hidden = true;
+        document.getElementById("signupView").hidden = false;
+      },
+      () => {
+        msg.textContent = "Location is off or blocked. Turn on GPS, allow access in your browser and try again.";
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  }
+  document.getElementById("gpsBtn").addEventListener("click", checkLocation);
+  checkLocation();
+  // Check again when the user comes back from their settings.
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && !document.getElementById("gpsView").hidden) checkLocation();
+  });
+</script>
+</body>
+</html>
+
