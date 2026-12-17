@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UrbanFleet profit summary</title>
 <style>
-  :root{color-scheme:light dark;--bg:#eef1f4;--card:#fff;--ink:#15232f;--line:#cfd8df;--gain:#0b7a5c;--loss:#b3362c}
-  @media (prefers-color-scheme:dark){:root{--bg:#111a21;--card:#1a262f;--ink:#e6edf2;--line:#33444f;--gain:#4fd1a8;--loss:#ff8a7d}}
+  :root{color-scheme:light dark;--bg:#fff;--card:#fff;--ink:#000;--line:#000;--gain:#000;--loss:#000}
+  @media (prefers-color-scheme:dark){:root{--bg:#000;--card:#000;--ink:#fff;--line:#fff;--gain:#fff;--loss:#fff}}
   body{margin:0;padding:24px 16px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
   main{max-width:720px;margin:auto}
   h1{font-size:1.6rem;margin:0 0 4px}
@@ -17,10 +17,18 @@
   th:first-child,td:first-child{text-align:left}
   input{width:100px;padding:6px;text-align:right;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:4px}
   .gain{color:var(--gain)} .loss{color:var(--loss)}
+  thead th{background:var(--ink);color:var(--bg)}
+  
 </style>
 </head>
 <body>
-<main>
+<form id="gate" style="max-width:320px;margin:auto">
+  <h1>Admin login</h1>
+  <p><label>Admin password <input type="password" id="adminPw" required style="width:100%;box-sizing:border-box;text-align:left"></label></p>
+  <p><button style="padding:8px 16px;font:inherit">View profits</button></p>
+  <p id="gateMsg" role="status"></p>
+</form>
+<main hidden>
   <h1>UrbanFleet profit summary</h1>
   <p>Sample monthly figures. Edit the amounts to update profit.</p>
   <div class="total">Total profit: <span id="total"></span></div>
@@ -68,6 +76,16 @@
   }
   $("rows").addEventListener("input", update);
   update();
+  // Demo only: anyone who views the page source can read this password and the figures.
+  document.getElementById("gate").addEventListener("submit", e => {
+    e.preventDefault();
+    if (document.getElementById("adminPw").value !== "admin123") {
+      document.getElementById("gateMsg").textContent = "Only the admin can view profits.";
+      return;
+    }
+    e.target.hidden = true;
+    document.querySelector("main").hidden = false;
+  });
 </script>
 </body>
 </html>
